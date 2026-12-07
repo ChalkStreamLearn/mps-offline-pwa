@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MPSE Offline">
+  <title>MPSE Offline စာပြင်ကိရိယာ</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">MPSE Offline <span class="ver">စမ်းသပ်ဗားရှင်း</span></div>
+  </header>
+
+  <main class="container">
+    <h1>မြန်မာစာ spacing အကြံပြုကိရိယာ</h1>
+    <p id="status" class="status info" role="status" aria-live="polite">
+      စတင်ပြင်ဆင်နေသည်။
+    </p>
+    <p class="status warn">
+      စမ်းသပ်အဆင့် engine ဖြစ်သည်။ စကားလုံးစာရင်း မပြည့်စုံသေးသဖြင့် spacing ရလဒ်ကို ကူးမီ လူကိုယ်တိုင် စစ်ဆေးပါ။
+    </p>
+
+    <section class="card">
+      <label class="label" for="input-text">မူရင်းစာသား</label>
+      <textarea id="input-text" placeholder="ဤနေရာတွင် စာသားထည့်ပါ…" spellcheck="false" autocapitalize="off"></textarea>
+      <div class="row">
+        <button class="secondary" id="btn-paste" type="button">Clipboard မှ Paste</button>
+        <button class="primary" id="btn-space" type="button">Spacing အကြံပြုရန်</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="label" for="output-text">အကြံပြုထားသော ရလဒ်</label>
+      <textarea id="output-text" readonly placeholder="ရလဒ် ဤနေရာတွင် ပေါ်ပါမည်…" spellcheck="false"></textarea>
+      <p id="review" class="review" role="status" aria-live="polite"></p>
+      <p id="engine-warning" class="status warn" hidden></p>
+      <div class="row">
+        <button class="secondary" id="btn-copy" type="button">ရလဒ်ကို Copy</button>
+        <button class="secondary" id="btn-undo" type="button">မူရင်းပြန်ယူ</button>
+        <button class="danger" id="btn-clear" type="button">အားလုံးရှင်းရန်</button>
+      </div>
+    </section>
+
+    <div class="checks" aria-live="polite">
+      <span id="preservation" class="badge info">စာလုံးမပြောင်း: —</span>
+      <span id="punctuation" class="badge info">ပုဒ်ဖြတ်မပြောင်း: —</span>
+      <span class="mono">စာလုံး <span id="char-count">0</span> | space <span id="space-count">0</span></span>
+    </div>
+
+    <aside id="legacy-draft" class="privacy legacy-draft" hidden>
+      အရင် MPSE ဗားရှင်းက draft တစ်ခုကို browser storage ထဲ သိမ်းထားနိုင်ပါတယ်။
+      <button class="secondary" id="btn-clear-legacy-draft" type="button">အရင် draft ဖယ်ရှားရန်</button>
+    </aside>
+
+    <aside class="privacy">
+      <strong>အရေးကြီးသည်</strong>
+      <ul>
+        <li>စာသားကို server/API သို့ မပို့ပါ။ စာသားကို browser storage ထဲလည်း မသိမ်းပါ။</li>
+        <li>iPhone ပေါ်တွင်သာ လုပ်ဆောင်သည်။ Safari မှာ ပထမဆုံး HTTPS ဖြင့်ဖွင့်ပြီး Home Screen ထည့်သွင်းပြီးနောက် offline သုံးပါ။</li>
+        <li>အခြား app ထဲက စာကို အလိုအလျောက်မပြင်နိုင်ပါ။ Copy → Paste → အကြံပြုချက်စစ်ဆေး → Copy → မူလ app ထဲ Paste လုပ်ပါ။</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="foot">စာသားကို မပိတ်မီ ကူးယူထားပါ။ Safari က app cache ကို ဖယ်ရှားနိုင်သည်။</footer>
+
+  <script src="engine_dictionary.js"></script>
+  <script src="mpse_engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
