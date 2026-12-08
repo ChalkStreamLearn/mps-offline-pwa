@@ -1,4 +1,4 @@
-const CACHE_NAME = "mpse-offline-pwa-v3";
+const CACHE_NAME = "mpse-offline-pwa-v4";
 const CACHE_PREFIX = "mpse-offline-pwa-";
 const STATIC_ASSETS = [
   "./index.html",
@@ -8,14 +8,14 @@ const STATIC_ASSETS = [
   "./style.css",
   "./manifest.webmanifest",
   "./offline.html",
-  "./icons/icon-72.svg",
-  "./icons/icon-96.svg",
-  "./icons/icon-128.svg",
-  "./icons/icon-144.svg",
-  "./icons/icon-152.svg",
-  "./icons/icon-192.svg",
-  "./icons/icon-384.svg",
-  "./icons/icon-512.svg",
+  "./icon-72.svg",
+  "./icon-96.svg",
+  "./icon-128.svg",
+  "./icon-144.svg",
+  "./icon-152.svg",
+  "./icon-192.svg",
+  "./icon-384.svg",
+  "./icon-512.svg",
 ];
 const APP_BASE = new URL(self.registration.scope);
 const STATIC_PATHS = new Set(
